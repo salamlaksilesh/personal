@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salamlak Portfolio</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ===== HEADER / NAVBAR ===== -->
+<header class="header">
+  <div class="container navbar">
+    <div class="logo">Salamlak</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="certificate.html">Certificate</a></li>
+    </ul>
+
+    <button id="logoutBtn" class="btn-logout">Logout</button>
+
+    <div class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO SECTION WITH IMAGE ===== -->
+<section class="hero">
+  <img src="cs2.jpg" alt="Portfolio Banner" class="hero-img">
+  <h1>Welcome to My Portfolio</h1>
+  <p>I am Salamlak, a student and beginner web developer.</p>
+  <a href="about.html" class="btn">Learn More</a>
+</section>
+
+<!-- ===== SIMPLE CARDS SECTION ===== -->
+<section class="cards">
+  <h2>Simple Cards</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <img src="web.jpg" alt="Web Design">
+      <h3>Web Design</h3>
+      <p>I create simple and responsive websites.</p>
+    </div>
+
+    <div class="card">
+      <img src="prog.jpg" alt="Programming">
+      <h3>Programming</h3>
+      <p>Basic skills in HTML, CSS, JavaScript, Java & Python.</p>
+    </div>
+
+    <div class="card">
+      <img src="student.JPG" alt="Student Projects">
+      <h3>Student Projects</h3>
+      <p>Mini projects for academic development.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== BLOG SECTION WITH IMAGE ===== -->
+<section class="blog">
+  <h2>Latest Blog</h2>
+
+  <div class="blog-box">
+    <img src="blog.jpg" alt="Blog Image" class="blog-img">
+
+    <h3>My Journey as a Beginner Developer</h3>
+    <p>
+      I started learning web development to build modern websites.  
+      Every day I explore new ideas and improve my skills…
+    </p>
+    <a href="#" class="read-more">Read More</a>
+  </div>
+</section>
+
+<!-- ===== BACKGROUND HISTORY ===== -->
+<section class="history">
+  <h2>Background History</h2>
+  <img src="history.jpg" alt="History Image" class="history-img">
+
+  <p>
+    My background is rooted in technology and learning.  
+    I enjoy exploring programming, problem-solving, and building creative projects.  
+    This portfolio represents my growth as a student developer.
+  </p>
+</section>
+
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// BURGER MENU TOGGLE
+const burger = document.getElementById('burger');
+const navLinks = document.querySelector('.nav-links');
+burger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+// LOGOUT BUTTON
+const logoutBtn = document.getElementById('logoutBtn');
+logoutBtn.addEventListener('click', () => {
+  localStorage.removeItem('demo_session');
+  window.location.href = 'login.html';
+});
+
+// SESSION CHECK
+const session = JSON.parse(localStorage.getItem('demo_session'));
+if (!session) {
+  window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

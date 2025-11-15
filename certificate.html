@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates - Salamlak</title>
+  <link rel="stylesheet" href="certificates.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Salamlak</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="active" href="certificate.html">Certificates</a></li>
+      </ul>
+
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CERTIFICATES SECTION ===== -->
+  <section class="certificates-section">
+    <h2>Certificates & Achievements</h2>
+    <p class="sub-title">Here are some of my achievements and certifications as a student developer.</p>
+
+    <div class="cert-container">
+      <div class="cert-card">
+        <img src="images/cert1.jpg" alt="Certificate 1">
+        <h3>Web Development Certificate</h3>
+        <p>Completed online course in HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="cert-card">
+        <img src="images/cert2.jpg" alt="Certificate 2">
+        <h3>Python Programming</h3>
+        <p>Successfully finished Python basics and projects.</p>
+      </div>
+      <div class="cert-card">
+        <img src="images/cert3.jpg" alt="Certificate 3">
+        <h3>Java Fundamentals</h3>
+        <p>Completed mini-projects for academic development.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // BURGER MENU TOGGLE
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+    burger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    // LOGOUT BUTTON
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('demo_session');
+      window.location.href = 'login.html';
+    });
+
+    // SESSION CHECK
+    const session = JSON.parse(localStorage.getItem('demo_session'));
+    if (!session) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

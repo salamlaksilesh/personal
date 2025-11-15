@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Salamlak</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Salamlak</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+      </ul>
+
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section">
+    <h2>About Me</h2>
+    <p class="sub-title">Learn more about my journey, skills, and goals as a student developer.</p>
+
+    <div class="about-container">
+      <div class="about-image">
+        <img src="image.jpg" alt="Salamlak">
+      </div>
+      <div class="about-text">
+        <h3>Hello, I'm Salamlak</h3>
+        <p>I am a passionate student and aspiring web developer. I enjoy creating responsive websites and learning new technologies.</p>
+        <p>Skills: HTML, CSS, JavaScript, Java, Python.</p>
+        <p>Goal: To become a full-stack developer and build meaningful projects that solve real problems.</p>
+        <a href="contact.html" class="btn">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // BURGER MENU TOGGLE
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+    burger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    // LOGOUT BUTTON
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('demo_session');
+      window.location.href = 'login.html';
+    });
+
+    // SESSION CHECK
+    const session = JSON.parse(localStorage.getItem('demo_session'));
+    if (!session) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

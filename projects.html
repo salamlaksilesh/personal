@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Salamlak</title>
+  <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Salamlak</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+      </ul>
+
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="projects">
+    <h2>My Projects</h2>
+    <p class="sub-title">Here are some sample projects I have worked on as a student developer.</p>
+
+    <div class="project-grid">
+
+      <!-- Project Card 1 -->
+      <div class="project-card">
+        <img src="images/project1.jpg" alt="Project 1">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio created using HTML, CSS, and basic JavaScript.</p>
+        <a href="#" class="btn">View Project</a>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-card">
+        <img src="images/project2.jpg" alt="Project 2">
+        <h3>Student Management System</h3>
+        <p>A mini project built with Java, focusing on student data and record handling.</p>
+        <a href="#" class="btn">View Project</a>
+      </div>
+
+      <!-- Project Card 3 -->
+      <div class="project-card">
+        <img src="calculator.png" alt="Project 3">
+        <h3>Simple Calculator</h3>
+        <p>A clean calculator created with HTML, CSS, and JavaScript.</p>
+        <a href="#" class="btn">View Project</a>
+      </div>
+
+      <!-- Project Card 4 -->
+      <div class="project-card">
+        <img src="images/project4.jpg" alt="Project 4">
+        <h3>Blog Website</h3>
+        <p>A simple blog-style webpage layout to display articles and stories.</p>
+        <a href="#" class="btn">View Project</a>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // BURGER MENU TOGGLE
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+    burger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    // LOGOUT BUTTON
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('demo_session');
+      window.location.href = 'login.html';
+    });
+
+    // SESSION CHECK
+    const session = JSON.parse(localStorage.getItem('demo_session'));
+    if (!session) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

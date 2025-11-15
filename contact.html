@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Salamlak</title>
+  <link rel="stylesheet" href="contact.css" />
+  <!-- EmailJS -->
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Salamlak</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+      </ul>
+
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section">
+    <h2>Contact Me</h2>
+    <img src="sahle.jpg" alt="Profile Image" class="contact-img">
+    <p class="sub-title">Feel free to reach out for projects, questions, or collaborations.</p>
+
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="user_name" placeholder="Your Name" required>
+        <input type="email" name="user_email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea rows="5" name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+        <div id="successMsg" style="color: green; margin-top: 12px; display: none;">
+          Message sent successfully!
+          
+        </div>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p><strong>Email:</strong> <a href="mailto:salamlaksilesh182@gmail.com">salamlaksilesh182@gmail.com</a></p>
+        <p><strong>Phone:</strong> +251 933992881</p>
+        <p><strong>Location:</strong> Addis Ababa, Ethiopia</p>
+        <br>
+        <h3>Follow Me</h3>
+        <div class="social-links">
+          <a href="#" target="_blank">Facebook</a>
+          <a href="#" target="_blank">GitHub</a>
+          <a href="https://t.me/+251933992881" target="_blank">Telegram</a>
+          <a href="#" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // BURGER MENU TOGGLE
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+    burger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    // LOGOUT BUTTON
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('demo_session');
+      window.location.href = 'login.html';
+    });
+
+    // SESSION CHECK
+    const session = JSON.parse(localStorage.getItem('demo_session'));
+    if (!session) {
+      window.location.href = 'login.html';
+    }
+
+    const contactForm = document.getElementById('contactForm');
+const successMsg = document.getElementById('successMsg');
+
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault(); // prevent page reload
+
+  // You could optionally collect the data here
+  const name = this.querySelector('input[type="text"]').value;
+  const email = this.querySelector('input[type="email"]').value;
+  const subject = this.querySelector('input[type="text"]:nth-child(3)').value;
+  const message = this.querySelector('textarea').value;
+
+  // Show success message
+  successMsg.style.display = 'block';
+
+  // Clear form after submission
+  this.reset();
+
+  // Hide success message after 3 seconds
+  setTimeout(()=> successMsg.style.display = 'none', 5000);
+
+  console.log({name, email, subject, message}); // just to check
+});
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+    .then(() => {
+      successMsg.style.display = 'block';
+      this.reset();
+      setTimeout(()=> successMsg.style.display = 'none', 3000);
+    })
+    .catch(err => alert('Message failed to send! ' + err));
+});
+
+
+  </script>
+
+</body>
+</html>

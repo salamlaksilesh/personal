@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Portfolio</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="small">Login to access your demo profile.</p>
+
+        <form id="loginForm" autocomplete="off" novalidate>
+          <div class="form-row">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required />
+            <div class="text-danger" id="err-login-email"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" required />
+            <div class="text-danger" id="err-login-pass"></div>
+          </div>
+
+          <button class="btn-primary" type="submit">Login</button>
+
+          <p class="switch-text">
+            Don't have an account?
+            <a href="register.html">Create account</a>
+          </p>
+
+          <div id="login-success" class="success-box">
+            Login successful — redirecting...
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      document.getElementById('err-login-email').textContent = '';
+      document.getElementById('err-login-pass').textContent = '';
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+
+      if (!email) {
+        document.getElementById('err-login-email').textContent = 'Enter email.';
+        return;
+      }
+      if (!pass) {
+        document.getElementById('err-login-pass').textContent = 'Enter password.';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('demo_users') || '[]');
+      const user = users.find(u => u.email === email && u.password === pass);
+
+      if (!user) {
+        document.getElementById('err-login-pass').textContent = 'Invalid email or password.';
+        return;
+      }
+
+      // Save session
+      localStorage.setItem('demo_session', JSON.stringify({
+        email: user.email,
+        name: user.name,
+        loggedAt: new Date().toISOString()
+      }));
+
+      document.getElementById('login-success').style.display = 'block';
+      setTimeout(() => window.location.href = 'index.html', 900);
+    });
+  </script>
+
+</body>
+</html>

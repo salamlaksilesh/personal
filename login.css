@@ -1,0 +1,136 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #16222a, #3a6073);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+}
+
+.auth-wrap .container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  padding: 35px 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  animation: fadeIn 0.7s ease;
+}
+
+.auth-card h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.small {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.form-row {
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.85);
+  font-size: 15px;
+  color: #000;
+  transition: 0.3s;
+}
+
+input:focus {
+  background: #fff;
+  transform: scale(1.02);
+  border: 2px solid #4da3ff;
+}
+
+.text-danger {
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-top: 4px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #4da3ff;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #1c8aff;
+  transform: translateY(-2px);
+}
+
+.switch-text {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.switch-text a {
+  color: #6bbaff;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+.success-box {
+  display: none;
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(0,255,0,0.2);
+  border-left: 4px solid #00ff88;
+  color: #c8ffdb;
+  border-radius: 8px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 28px 24px; }
+  h2 { font-size: 24px; }
+}
+

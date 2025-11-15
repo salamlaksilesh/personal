@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Portfolio</title>
+  <link rel="stylesheet" href="register.css" />
+</head>
+
+<body>
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="small">Register to access your demo portfolio features.</p>
+
+        <form id="regForm" autocomplete="off" novalidate>
+          
+          <div class="form-row">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" required />
+            <div class="text-danger" id="err-name"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" required />
+            <div class="text-danger" id="err-email"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="regPass">Password</label>
+            <input id="regPass" type="password" required />
+            <div class="text-danger" id="err-pass"></div>
+          </div>
+
+          <button class="btn-primary" type="submit">Create Account</button>
+
+          <p class="switch-text">
+            Already have an account?
+            <a href="login.html">Login</a>
+          </p>
+
+          <div id="reg-success" class="success-box">Registration successful!</div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('regForm');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+
+      document.getElementById('err-name').textContent = "";
+      document.getElementById('err-email').textContent = "";
+      document.getElementById('err-pass').textContent = "";
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value.trim();
+
+      if (!name) { document.getElementById('err-name').textContent = "Enter full name."; return; }
+      if (!email) { document.getElementById('err-email').textContent = "Enter email."; return; }
+      if (!pass) { document.getElementById('err-pass').textContent = "Enter password."; return; }
+
+      let users = JSON.parse(localStorage.getItem('demo_users') || "[]");
+      if (users.find(u => u.email === email)) {
+        document.getElementById('err-email').textContent = "Email already registered.";
+        return;
+      }
+
+      users.push({ name, email, password: pass });
+      localStorage.setItem('demo_users', JSON.stringify(users));
+
+      document.getElementById('reg-success').style.display = "block";
+
+      setTimeout(()=> window.location.href = "login.html", 1000);
+    });
+  </script>
+
+</body>
+</html>
